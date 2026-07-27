@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Form</title>
+</head>
+<body>
+    <div>
+        <div class="container">
+            <form action="" method="post" class="form">
+                <div class="form_step active">
+                    <h3>Student Information</h3>
+                    <h4>Fill the Student ID only</h4>
+                    <div class="inputs">
+                        <label>Student ID</label>
+                        <input type="text" name="studentID" required>
+                    </div>
+                    <div class="inputs">
+                        <label>Name</label>
+                        <input type="text" name="name" readonly>
+                    </div>
+                    <div class="inputs">
+                        <label>Level</label>
+                        <input type="text" name="level" readonly>
+                    </div>
+                    <div class="inputs">
+                        <label>Term</label>
+                        <input type="text" name="term" readonly>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" onclick="nextStep()">Next</button>
+                    </div>
+                </div>
+                <div class="form_step">
+                    <h3>Courses</h3>
+                    <h4>Level Term and Course Title</h4>
+                    <div class="inputs">
+                        <label>Course Code</label>
+                        <select id="course_select" required>
+                            <option value="">Select</option>
+                        </select>
+                    </div>
+                    <div class="inputs">
+                        <label>Course Title</label>
+                        <input type="text" name="courseTitle" readonly>
+                    </div>
+                    <div class="inputs">
+                        <label>Teacher Name</label>
+                        <input type="text" name="teacherName" readonly>
+                    </div>
+                    <div class="inputs">
+                        <label>Teacher Designation</label>
+                        <input type="text" name="teacherDesignation" readonly>
+                    </div>
+                    <div class="buttons">
+                        <button class="back_button" type="button" onclick="prevStep()">Back</button>
+                        <button type="button" onclick="nextStep()">Next</button>
+                    </div>
+                </div>
+                <div class="form_step">
+                    <h3>Review & Rating</h3>
+                    <h4>The review only visible for admin</h4>
+                    <div class="inputs">
+                        <label>Select Rating</label>
+                        <select id="rating">
+                            <option value="">Select</option>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                        </select>
+                    </div>
+                    <div class="inputs">
+                        <label>Comment</label>
+                        <textarea rows="4" placeholder="Write your feedback"></textarea>
+                    </div>
+                    <div class="buttons">
+                        <button class="back_button" type="button" onclick="prevStep()">Back</button>
+                        <button type="submit">Submit</button>
+                    </div>    
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        const steps = document.querySelectorAll(".form_step");
+        let currentStep = 0;
+        function showStep(index) {
+            steps.forEach(step => step.classList.remove("active"));
+            steps[index].classList.add("active");
+        }
+        function nextStep() {
+            if (currentStep < steps.length - 1) {
+            currentStep++;
+            showStep(currentStep);
+            }
+        }
+        function prevStep() {
+            if (currentStep > 0) {
+            currentStep--;
+            showStep(currentStep);
+            }
+        }
+    </script>
+</body>
+</html>

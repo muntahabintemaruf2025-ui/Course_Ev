@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Dashboard</title>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="inner_container">
+            <div class="box">
+                <div class="dashboard_container" id="dashboard">
+                    <div class="content" style="text-align: center; margin-bottom: 20px;">
+                        <img style="text-align: center;" src="/assets/logo.png" alt="">
+                        <h3>Admin Panel</h3>
+                        <h4>Manages Students, Course info and Reviews Here</h4>
+                    </div>
+                    <div class="navBtns">
+                        <button class="full_width_button" onclick="showPage('students')">Students Panel</button>
+                        <button class="full_width_button" onclick="showPage('courses')">Courses & Teachers</button>
+                        <button class="full_width_button" onclick="showPage('reviews')">Reviews & Ratings</button>
+                        <form action="/logout" method="get">
+                            <button class="full_width_button back_button">Logout</button>
+                        </form>
+                    </div>
+                </div>
+                <div id="students" class="dashboard_container hidden">
+                    <h3>Students Panel</h3> 
+                    <h4>Manages students</h4>
+                    <form action="/createStudent" method="post">
+                        <div class="inputs">
+                            <label>Student ID</label>
+                            <input type="text" name="studentID">
+                        </div>
+                        <div class="inputs">
+                            <label>Name</label>
+                            <input type="text" name="name">
+                        </div>
+                        <div class="inputs">
+                            <label>Level</label>
+                            <input type="text" name="level">
+                        </div>
+                        <div class="inputs">
+                            <label>Term</label>
+                            <input type="text" name="term">
+                        </div>
+                        <div class="buttons">
+                            <button class="back_button" onclick="showPage('dashboard')">Back</button>
+                            <button>Save Student</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="courses" class="dashboard_container hidden">
+                    <h3>Course Information</h3> 
+                    <h4>Manages Course Information and Teachers Information</h4>
+                    <form action="/createCourse" method="post">
+                        <div class="inputs">
+                            <label>Course Code</label>
+                            <input type="text" name="courseCode">
+                        </div>
+                        <div class="inputs">
+                            <label>Course Title</label>
+                            <input type="text" name="courseTitle">
+                        </div>
+                        <div class="inputs">
+                            <label>Teacher Name</label>
+                            <input type="text" name="teacherName">
+                        </div>
+                        <div class="inputs">
+                            <label>Teacher Designation</label>
+                            <input type="text" name="teacherDesignation">
+                        </div>
+                        <div class="buttons">
+                            <button class="back_button" onclick="showPage('dashboard')">Back</button>
+                            <button>Save Course</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="reviews" class="dashboard_container hidden">
+                    <h3>View Reviews</h3>
+                    <form action="">
+                        <div style="margin-bottom: 10px;">
+                            <label>Student ID</label>
+                            <input type="text">
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <label>Course Code</label>
+                            <select id="course_select">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+                        <div class="buttons">
+                            <button class="back_button" onclick="showPage('dashboard')">Back</button>
+                            <button>Show Reviews</button>
+                        </div>
+                    </form>
+                    <div class="reviews_cards">
+                        <!--
+                        <div class="card">
+                            <p>Student ID: </p>
+                            <p>Rating:  </p>
+                            <p>Comment: </p>
+                        </div>
+                        -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showPage(Id) {
+        document.querySelectorAll('.dashboard_container').forEach(div => {
+            div.classList.add('hidden');
+        });
+        document.getElementById(Id).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
